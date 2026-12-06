@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ios-update-helper"
+version = "0.2.0"
+description = "A safe, guided iOS update and recovery assistant for Windows, powered by pymobiledevice3."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "iOS Update Helper contributors" }]
+keywords = ["ios", "iphone", "ipad", "update", "recovery", "windows", "pymobiledevice3", "error-1109"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: Microsoft :: Windows :: Windows 11",
+  "Operating System :: Microsoft :: Windows :: Windows 10",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Recovery Tools",
+]
+dependencies = [
+  "pymobiledevice3==11.70.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pyinstaller>=6.10"]
+
+[project.scripts]
+ios-update-helper = "ios_update_helper.cli:main"
+iuh = "ios_update_helper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ios_update_helper = ["web/static/*", "bin/*.exe", "windows/ps/*.ps1", "windows/ps/*.psm1", "windows/ps/*.psd1"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

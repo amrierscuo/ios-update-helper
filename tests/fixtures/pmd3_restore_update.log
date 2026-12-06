@@ -1,0 +1,20 @@
+===== ios-update-helper start 2026-01-15 16:53:10
+2026-01-15 16:53:21 HOST pymobiledevice3.restore.base_restore[100] INFO fetching TSS record
+2026-01-15 16:53:22 HOST pymobiledevice3.restore.tss[100] DEBUG TSS request: {'@BBTicket': True, 'BasebandData': b'<bytes>', 'Cryptex1,Ticket': True}
+2026-01-15 16:53:30 HOST pymobiledevice3.restore.recovery[100] INFO Sending iBEC
+2026-01-15 16:53:36 HOST pymobiledevice3.restore.recovery[100] INFO waiting for device to reconnect
+2026-01-15 16:53:44 HOST pymobiledevice3.restore.recovery[100] INFO Sending RestoreRamDisk
+2026-01-15 16:53:50 HOST pymobiledevice3.restore.recovery[100] INFO Sending RestoreKernelCache
+2026-01-15 16:54:09 HOST pymobiledevice3.restore.restore[100] INFO hardware info: {'HardwareModel': 'D17AP'}
+2026-01-15 16:54:12 HOST pymobiledevice3.restore.restore[100] INFO About to send RootTicket...
+2026-01-15 16:54:40 HOST pymobiledevice3.restore.restore[100] INFO send_url_asset: requesting key
+2026-01-15 16:54:41 HOST pymobiledevice3.restore.restore[100] INFO about to send filesystem...
+2026-01-15 16:54:41 HOST pymobiledevice3.restore.restore[100] INFO Connected to URLAsset data port
+2026-01-15 16:54:42 HOST pymobiledevice3.restore.asr[100] INFO sending filesystem now...
+2026-01-15 16:54:45 HOST pymobiledevice3.restore.restore[100] INFO get_device_generated_firmware_data (Savage)
+2026-01-15 16:54:51 HOST pymobiledevice3.restore.restore[100] INFO Baseband TSS request
+2026-01-15 16:55:30 HOST pymobiledevice3.restore.restore[100] INFO progress: 25%| 
+2026-01-15 16:57:30 HOST pymobiledevice3.restore.restore[100] INFO progress: 50%| 
+2026-01-15 16:59:11 HOST pymobiledevice3.restore.restore[100] INFO Sending Cryptex1 data
+2026-01-15 17:01:00 HOST pymobiledevice3.restore.restore[100] INFO progress: 100%| 
+2026-01-15 17:03:23 HOST pymobiledevice3.restore.restore[100] INFO status message: {'MsgType': 'StatusMsg', 'Status': 0}

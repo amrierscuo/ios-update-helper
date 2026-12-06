@@ -1,0 +1,2 @@
+# Runtime dependency, pinned to the tested version (also in pyproject.toml).
+pymobiledevice3==11.70.0

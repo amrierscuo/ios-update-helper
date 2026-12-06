@@ -1,0 +1,7 @@
+[10:00:00.0001] restore library built Oct  1 2026 at 10:00:00
+[10:00:00.0002] AMPDevicesAgent: 1.6.0.0
+[10:00:00.0010] Current software version: 23A355
+[10:00:00.0011] Software payload version: 24C101
+[10:02:00.0100] Started checkpoint id: 0x6B4 (await_system_image_invert_retry)
+[10:09:00.0100] Started checkpoint id: 0x7FF (restore_finished)
+[10:09:01.0000] Restore completed, status: 0

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+/build/
+dist/
+node_modules/
+# built artifacts
+src/ios_update_helper/bin/*.exe
+*.obj
+*.res
+# never commit logs, reports or backups
+*.log
+!tests/fixtures/*.log
+*.events.jsonl
+report*.md
+*.ipsw

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iOS Update Helper</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <img src="logo.svg" alt="" width="32" height="32">
+    <h1>iOS Update Helper</h1>
+    <span id="conn" class="muted" role="status"></span>
+    <span id="busy" class="status warning" role="status" hidden>An update is running. Driver changes and new updates are locked.</span>
+  </header>
+  <nav aria-label="Screens">
+    <button data-screen="overview">Overview</button>
+    <button data-screen="update">Update</button>
+    <button data-screen="diagnose">Diagnose</button>
+    <button data-screen="drivers">Drivers</button>
+    <button data-screen="report">Report</button>
+  </nav>
+  <main>
+    <section id="overview">
+      <div class="toolbar">
+        <button id="refresh">Refresh</button>
+        <button id="check-network">Check Apple services</button>
+      </div>
+      <div id="overview-body" class="grid"></div>
+    </section>
+
+    <section id="update" hidden>
+      <article class="card wide">
+        <h3>Update without erasing</h3>
+        <p>The update runs in <strong>update mode</strong> only (<code>--no-erase</code>). Erase, DFU and other
+          destructive options are not available in this tool.</p>
+        <label>IPSW file path <input id="ipsw" type="text" placeholder="C:\path\to\firmware.ipsw" spellcheck="false"></label>
+        <label class="check"><input id="backup-ok" type="checkbox"> I have a complete, verified backup of this device</label>
+        <button id="start-update" class="primary">Review and start update…</button>
+        <p id="update-result" role="status"></p>
+      </article>
+      <article class="card wide">
+        <h3>Follow an existing restore log</h3>
+        <label>pymobiledevice3 log file <input id="monitor-log" type="text" spellcheck="false"></label>
+        <button id="start-monitor">Follow log</button>
+      </article>
+      <article class="card wide">
+        <h3>Progress</h3>
+        <p id="status" class="status" role="status"></p>
+        <progress id="progress" max="100" value="0" hidden></progress>
+        <p id="progress-label" class="muted">Percentages are shown only when the device reports them.</p>
+        <ol id="timeline" class="timeline"></ol>
+        <p id="wkms" hidden></p>
+        <h4>Events</h4>
+        <ul id="events" class="events" aria-live="polite"></ul>
+      </article>
+    </section>
+
+    <section id="diagnose" hidden>
+      <p class="muted">Analysis of the Apple Devices / iTunes updater logs on this computer. Read-only.</p>
+      <div id="diagnose-body" class="grid"></div>
+    </section>
+
+    <section id="drivers" hidden>
+      <article class="card wide">
+        <h3>Recovery Mode driver (Windows)</h3>
+        <p>pymobiledevice3 needs the WinUSB driver on the Recovery Mode device (USB 05AC:1281). Create the
+          driver package once with Zadig (see the documentation), then start the watcher before the update.
+          The watcher touches only that device instance, records its original driver in a journal and asks
+          for administrator rights. "Undo driver changes" rolls back exactly the recorded instances; driver
+          packages are never deleted from here. Both are disabled while an update is running.</p>
+        <div class="toolbar">
+          <button id="drivers-prepare">Start watcher…</button>
+          <button id="drivers-stop">Stop watcher</button>
+          <button id="drivers-rollback">Undo driver changes…</button>
+        </div>
+        <p id="drivers-result" role="status"></p>
+      </article>
+    </section>
+
+    <section id="report" hidden>
+      <div class="toolbar"><button id="copy-report">Copy</button></div>
+      <p class="muted">Anonymized: no serial numbers, UDID, ECID, device names or user names. Read it before sharing.</p>
+      <pre id="report-body" class="report"></pre>
+    </section>
+  </main>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h3 id="confirm-title"></h3>
+      <p id="confirm-details"></p>
+      <p id="confirm-undo" class="muted"></p>
+      <label class="check"><input id="confirm-check" type="checkbox"> I understand and want to continue</label>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="confirm-ok" value="ok" class="primary" disabled>Continue</button>
+      </menu>
+    </form>
+  </dialog>
+</body>
+</html>

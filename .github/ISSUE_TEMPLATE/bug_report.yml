@@ -1,0 +1,37 @@
+name: Bug report
+description: Something did not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste raw logs.** They contain your device serial number, UDID and ECID.
+        Attach the output of `iuh report --out report.md` instead, and read it before posting.
+  - type: input
+    id: device
+    attributes:
+      label: Device model and iOS versions (from → to)
+      placeholder: iPhone14,7, 26.0.1 → 27.2.1
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and tool version
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and at which phase?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Anonymized report (iuh report)
+      render: markdown
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I checked that nothing in this issue identifies me or my device.
+          required: true

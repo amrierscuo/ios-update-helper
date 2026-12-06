@@ -1,0 +1,2 @@
+# Build-time tools for the Windows release (see docs/development/building.md).
+pyinstaller==6.22.3

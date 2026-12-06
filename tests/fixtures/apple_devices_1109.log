@@ -1,0 +1,26 @@
+[13:36:02.0101] restore library built Oct  1 2026 at 10:00:00
+[13:36:02.0102] AMPDevicesAgent: 1.6.0.0
+[13:36:02.0103] Apple Mobile Device version: 19.0.1.27
+[13:36:02.0110] Current software version: 23A355
+[13:36:02.0111] Software payload version: 24C101
+[13:36:05.0200] Started checkpoint id: 0x603 (send_root_ticket)
+[13:37:40.0310] Started checkpoint id: 0x6B4 (await_system_image_invert_retry)
+[13:39:14.0789] amai: _AMSupportHttpMessageSendSyncNoRetry: CFURLConnectionSendSynchronousRequest() error: The request timed out. (kCFErrorDomainCFNetwork -1001)
+[13:39:14.0789] amai: _AMSupportHttpMessageSendSyncRetry: HTTP request failed, httpResponseHeader is NULL
+[13:40:22.0575] amai: _AMSupportHttpMessageSendSyncNoRetry: CFURLConnectionSendSynchronousRequest() error: The request timed out. (kCFErrorDomainCFNetwork -1001)
+[13:41:29.0606] amai: _AMSupportHttpMessageSendSyncNoRetry: CFURLConnectionSendSynchronousRequest() error: The request timed out. (kCFErrorDomainCFNetwork -1001)
+[13:41:29.0622] WKMS: No authorization token available for wkms.sd.apple.com; failing
+[13:41:29.0622] CFError domain:AMRestoreErrorDomain code:1109 description:Error retrieving WKMS decryption key
+[13:41:29.0622] sock 1001: recv(4) failed: 10058
+[13:41:29.0622] sock 1002: send(131072) failed: 10054
+[13:41:29.0622] sock 1002: closed with explicit RST
+[13:41:30.0001] Restore Checkpoint Fingerprint: 06B4.0000
+[13:41:30.0002] Restore completed, status: 1109
+[14:05:00.0000] restore library built Oct  1 2026 at 10:00:00
+[14:05:00.0100] AMPDevicesAgent: 1.6.0.0
+[14:06:10.0310] Started checkpoint id: 0x6B4 (await_system_image_invert_retry)
+[14:12:46.0670] amai: _AMSupportHttpMessageSendSyncNoRetry: CFURLConnectionSendSynchronousRequest() error: The request timed out. (kCFErrorDomainCFNetwork -1001)
+[14:12:46.0679] WKMS: No authorization token available for wkms.sd.apple.com; failing
+[14:12:46.0679] CFError domain:AMRestoreErrorDomain code:1109 description:Error retrieving WKMS decryption key
+[14:12:47.0001] Restore Checkpoint Fingerprint: 06B4.0000
+[14:12:47.0002] Restore completed, status: 1109

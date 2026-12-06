@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - run: python -m unittest discover -s tests -t . -v
+      - run: python scripts/development/privacy_scan.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node scripts/build/build-frontend.mjs
+      - name: Built dashboard is up to date
+        run: git diff --exit-code -- src/ios_update_helper/web/static
+
+  native:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts\build\build-native.cmd
+        shell: cmd
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $errors = $null
+          foreach ($f in Get-ChildItem src/ios_update_helper/windows/ps -Include *.ps1,*.psm1 -Recurse) {
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { $errors; exit 1 }
+          }
+          Import-Module ./src/ios_update_helper/windows/ps/IosUpdateHelper.Drivers.psd1 -Force
+          if (-not (Test-IuhRecoveryParent 'USB\VID_05AC&PID_1281\X')) { exit 1 }
+          if (Test-IuhRecoveryParent 'USB\VID_05AC&PID_12AC\X') { exit 1 }
