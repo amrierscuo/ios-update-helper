@@ -43,7 +43,7 @@ Tout est aussi disponible dans le tableau de bord local : `iuh dashboard`.
 - Une seule opération à la fois (verrou exclusif entre processus) et un seul appareil identifié.
 - Aucune modification sans confirmation explicite. Aucune modification du DNS, du fichier hosts, du pare-feu ou du proxy.
 - Aucune sauvegarde n'est jamais supprimée. Les rapports retirent UDID, ECID, numéro de série et noms.
-- Ne partagez jamais les journaux bruts : partagez le rapport anonymisé (`iuh report`).
+- Ne partagez jamais les journaux bruts : partagez le rapport de `iuh report`, qui les retire.
 
 ## Documentation (en anglais)
 

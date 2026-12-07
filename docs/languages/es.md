@@ -42,7 +42,7 @@ Todo está también en el panel local: `iuh dashboard`.
 - Una sola operación a la vez (bloqueo exclusivo entre procesos) y un único dispositivo identificado.
 - Ningún cambio sin confirmación explícita. Ningún cambio en DNS, archivo hosts, cortafuegos o proxy.
 - Nunca se borra ninguna copia de seguridad. Los informes eliminan UDID, ECID, número de serie y nombres.
-- No compartas nunca los registros sin procesar: comparte el informe anonimizado (`iuh report`).
+- No compartas nunca los registros sin procesar: comparte el informe de `iuh report`, que los elimina.
 
 ## Documentación (en inglés)
 

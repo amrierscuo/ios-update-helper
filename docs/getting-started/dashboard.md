@@ -13,7 +13,7 @@ the console (it carries a session token) and only from this computer.
 | Update | start a data-preserving update (after confirmation), or follow an existing pymobiledevice3 log; phase timeline, real percentages, event list | only after confirmation |
 | Diagnose | analysis of the Apple Devices / iTunes logs on this computer | no |
 | Drivers | start/stop the Recovery Mode watcher, remove WinUSB packages | only after confirmation (administrator) |
-| Report | anonymized Markdown report, copy button | no |
+| Report | Markdown report with identifiers removed, copy button | no |
 
 Percentages are shown only when the device or pymobiledevice3 reports them. Otherwise only the current
 phase is highlighted: the tool does not invent progress.

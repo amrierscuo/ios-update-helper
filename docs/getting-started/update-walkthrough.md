@@ -27,5 +27,5 @@ The full path from "the update failed" to "the device booted with its data".
     data). Then `iuh drivers stop` and, if you want Apple Devices to handle Recovery Mode again,
     `iuh drivers rollback`.
     Keep the backup until you are satisfied.
-11. **Report (optional).** `iuh report --out report.md` creates an anonymized report you can attach to
+11. **Report (optional).** `iuh report --out report.md` creates a report with identifiers removed that you can attach to
     an issue. Read it before sharing.

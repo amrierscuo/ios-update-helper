@@ -4,8 +4,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [0.2.0] - unreleased
 
-This release addresses an independent safety, privacy and build review of 0.1.0.
-
 ### Safety
 - **Exclusive operation lock** (`core/session.py: UpdateLock`): one cross-process lock for updates,
   backups, the driver watcher, driver rollback and package removal, shared by the CLI, the dashboard and

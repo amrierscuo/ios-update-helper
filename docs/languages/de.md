@@ -41,7 +41,7 @@ Alles ist auch im lokalen Dashboard verfügbar: `iuh dashboard`.
 - Immer nur ein Vorgang (exklusive prozessübergreifende Sperre) und ein identifiziertes Gerät.
 - Keine Änderung ohne ausdrückliche Bestätigung. Keine Änderungen an DNS, hosts-Datei, Firewall oder Proxy.
 - Backups werden nie gelöscht. Berichte entfernen UDID, ECID, Seriennummer und Namen.
-- Teilen Sie nie Rohprotokolle, sondern den anonymisierten Bericht (`iuh report`).
+- Teilen Sie nie Rohprotokolle, sondern den Bericht von `iuh report`, der sie entfernt.
 
 ## Dokumentation (auf Englisch)
 

@@ -6,7 +6,7 @@ English · [Italiano](docs/languages/it.md) · [Français](docs/languages/fr.md)
 
 Diagnose failed iPhone/iPad updates on Windows and, when Apple Devices or iTunes cannot finish, run a
 **data-preserving update** with [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), with
-live progress, Windows driver handling and an anonymized report.
+live progress and Windows driver handling.
 
 > **Status: early (0.2.0).** The read-only diagnostics have been used on real devices. The integrated
 > update, driver and backup paths are covered by unit and mocked-process tests but **have not yet been
@@ -21,7 +21,7 @@ decryption key (WKMS) after three HTTP timeouts. On the same PC and network, pym
 same key without problems and finished the update with all data intact, once two Windows-specific
 problems were solved (WinUSB driver rebinding in Recovery Mode and a stale USB handle after iBEC).
 That recovery was done with one-off manual scripts. This project turns the lessons into a tool that
-others can use safely. The anonymized story is in
+others can use safely. The full story is in
 [docs/case-studies/error-1109-wkms.md](docs/case-studies/error-1109-wkms.md).
 
 ## What it does
@@ -42,7 +42,7 @@ others can use safely. The anonymized story is in
 | Recovery Mode WinUSB watcher, undo, package removal | `iuh drivers prepare / rollback / remove-package` | **yes**, after confirmation, administrator |
 | Update without erasing, bound to one identified device | `iuh update --ipsw FILE --backup-confirmed` | **yes**, after typing `yes` |
 | After the update: did the device boot the expected iOS | `iuh verify --expect-version X` | no |
-| Anonymized report | `iuh report --out report.md` | writes one file |
+| Diagnostic report with identifiers removed | `iuh report --out report.md` | writes one file |
 | Local dashboard | `iuh dashboard` | same rules as above |
 
 ### Feature availability

@@ -26,7 +26,7 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Anonymized report (iuh report)
+      label: Output of iuh report
       render: markdown
   - type: checkboxes
     id: privacy

@@ -40,7 +40,7 @@ Tutto è disponibile anche nella dashboard locale: `iuh dashboard`.
 - Una sola operazione alla volta (blocco esclusivo tra processi) e un solo dispositivo identificato.
 - Nessuna modifica senza conferma esplicita. Nessuna modifica a DNS, file hosts, firewall o proxy.
 - Nessun backup viene mai cancellato. I report rimuovono UDID, ECID, numero di serie e nomi.
-- Non condividere mai i log grezzi: condividi il report anonimo (`iuh report`).
+- Non condividere mai i log grezzi: condividi il report di `iuh report`, che li rimuove.
 
 ## Documentazione (in inglese)
 

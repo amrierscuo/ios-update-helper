@@ -6,7 +6,7 @@
 - Recovery Mode WinUSB watcher with a per-instance journal and rollback (Windows)
 - Guided full backup, backup structure check, firmware download with checksum verification, preflight,
   post-update version check
-- Local dashboard, anonymized reports, privacy scanner
+- Local dashboard and diagnostic reports
 - Windows installer (six languages) and portable build
 
 ## Next
